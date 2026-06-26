@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+    <title>GimnasioFitness</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+    <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/webjars/font-awesome/css/all.min.css}" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fdfafb; }
+    </style>
+</head>
+
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 mx-2 mt-2 rounded shadow-sm">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="fas fa-dumbbell me-2"></i>GimnasioFitness</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navPrincipal"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/categoria/listado}">Categorías</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/servicio/listado}">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/reserva/listado}">Reserva</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="py-3 text-white text-center mx-2 mt-2 rounded" style="background-color: #81c784;">
+        <h5 class="mb-0"><i class="fas fa-fire me-2"></i>¡Tu mejor versión comienza aquí!</h5>
+    </section>
+</header>
+
+<footer th:fragment="footer" class="py-4 mt-5 text-white text-center mx-2 mb-2 rounded" style="background-color: #e1bee7; color: #4a148c;">
+    <p class="mb-0">&copy; 2026 GimnasioFitness — Todos los derechos reservados.</p>
+</footer>
+</html>

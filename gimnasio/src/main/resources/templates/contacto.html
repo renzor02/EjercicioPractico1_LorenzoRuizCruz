@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"/>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"/>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header text-white" style="background-color:#1d3557;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-envelope me-2"></i>Consultas, Quejas y Sugerencias
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">
+                        ¿Tienes alguna duda, comentario o sugerencia? Llena el formulario
+                        y nos pondremos en contacto contigo a la brevedad.
+                    </p>
+                    <form class="was-validated">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre completo</label>
+                            <input type="text" class="form-control"
+                                   placeholder="Tu nombre" required/>
+                            <div class="invalid-feedback">El nombre es obligatorio.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Correo electrónico</label>
+                            <input type="email" class="form-control"
+                                   placeholder="correo@ejemplo.com" required/>
+                            <div class="invalid-feedback">Ingrese un correo válido.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tipo de consulta</label>
+                            <select class="form-select" required>
+                                <option value="">-- Seleccione --</option>
+                                <option>Consulta General</option>
+                                <option>Queja</option>
+                                <option>Sugerencia</option>
+                            </select>
+                            <div class="invalid-feedback">Seleccione el tipo de consulta.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Mensaje</label>
+                            <textarea class="form-control" rows="5"
+                                      placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            <div class="invalid-feedback">El mensaje no puede estar vacío.</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-paper-plane me-1"></i>Enviar Mensaje
+                            </button>
+                            <a th:href="@{/}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Volver al Inicio
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100" style="background-color:#f0f4f8;">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-4" style="color:#1d3557;">
+                        <i class="fas fa-info-circle me-2"></i>Información de contacto
+                    </h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2" style="color:#e63946;"></i>
+                            San José, Costa Rica
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2" style="color:#e63946;"></i>
+                            +506 2222-3333
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2" style="color:#e63946;"></i>
+                            info@gimnasiofitness.cr
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-clock me-2" style="color:#e63946;"></i>
+                            Lun–Vie: 5am – 10pm<br/>
+                            <span class="ms-4">Sáb–Dom: 6am – 8pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{general/fragmentos :: footer}"/>
+</body>
+</html>

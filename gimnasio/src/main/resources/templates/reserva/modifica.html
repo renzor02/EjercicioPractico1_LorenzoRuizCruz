@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"/>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"/>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header text-white" style="background-color:#1d3557;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-pencil-alt me-2"></i>Editar Reserva
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/reserva/guardar}"
+                          th:object="${reserva}" class="was-validated">
+                        <input type="hidden" name="idReserva" th:field="*{idReserva}"/>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre del Cliente</label>
+                            <input type="text" class="form-control"
+                                   name="nombreCliente" th:field="*{nombreCliente}" required/>
+                            <div class="invalid-feedback">El nombre del cliente es obligatorio.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Fecha</label>
+                            <input type="date" class="form-control"
+                                   name="fecha" th:field="*{fecha}" required/>
+                            <div class="invalid-feedback">La fecha es obligatoria.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Servicio / Clase</label>
+                            <select name="servicio.idServicio" class="form-select" required>
+                                <option value="">-- Seleccione un servicio --</option>
+                                <option th:each="serv : ${listaServicios}"
+                                        th:value="${serv.idServicio}"
+                                        th:text="${serv.nombre}"
+                                        th:selected="${reserva.servicio != null
+                                            and serv.idServicio == reserva.servicio.idServicio}">
+                                </option>
+                            </select>
+                            <div class="invalid-feedback">Debe seleccionar un servicio.</div>
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <a th:href="@{/reserva/listado}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Regresar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>Actualizar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{general/fragmentos :: footer}"/>
+</body>
+</html>

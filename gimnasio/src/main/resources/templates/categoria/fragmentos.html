@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Fragmento 1: Modal agregar -->
+<section th:fragment="agregar">
+    <div class="row py-3 mb-2 bg-light px-3">
+        <div class="col">
+            <button type="button" class="btn btn-primary"
+                    data-bs-toggle="modal" data-bs-target="#modalAgregarCategoria">
+                <i class="fas fa-plus me-1"></i> Nueva Categoría
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAgregarCategoria" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color:#1d3557;">
+                    <h5 class="modal-title">
+                        <i class="fas fa-layer-group me-2"></i>Agregar Categoría
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                </div>
+                <form th:action="@{/categoria/guardar}" method="post" class="was-validated">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre de la Categoría</label>
+                            <input type="text" name="nombre" class="form-control"
+                                   placeholder="Ej: Cardio, Fuerza..." required/>
+                            <div class="invalid-feedback">El nombre es obligatorio.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i>Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento 2: Listado -->
+<section th:fragment="listado" class="p-3">
+    <div class="row p-3">
+        <div class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-header text-white" style="background-color:#1d3557;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-layer-group me-2"></i>Listado de Categorías
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div th:if="${mensajeExito}"
+                         class="alert alert-success alert-dismissible fade show">
+                        <span th:text="${mensajeExito}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${mensajeError}"
+                         class="alert alert-danger alert-dismissible fade show">
+                        <span th:text="${mensajeError}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${listaCategorias != null and !listaCategorias.empty}">
+                        <table class="table table-striped table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="cat : ${listaCategorias}">
+                                    <td th:text="${cat.idCategoria}"></td>
+                                    <td th:text="${cat.nombre}"></td>
+                                    <td class="text-center">
+                                        <a th:href="@{/categoria/modificar/} + ${cat.idCategoria}"
+                                           class="btn btn-warning btn-sm me-1">
+                                            <i class="fas fa-pencil-alt"></i> Editar
+                                        </a>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalConfirmarEliminar"
+                                                th:data-id="${cat.idCategoria}"
+                                                th:data-nombre="${cat.nombre}">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div th:if="${listaCategorias == null or listaCategorias.empty}"
+                         class="text-center py-3 text-muted">
+                        <i class="fas fa-inbox fa-2x mb-2"></i>
+                        <p>No hay categorías registradas aún.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white text-center shadow-sm" style="background-color:#e63946;">
+                <div class="card-body py-4">
+                    <i class="fas fa-layer-group fa-3x mb-2"></i>
+                    <h5>Total Categorías</h5>
+                    <h2 class="fw-bold" th:text="${totalCategorias}">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento 3: Modal confirmar eliminación -->
+<section th:fragment="confirmarEliminar">
+    <div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form th:action="@{/categoria/eliminar}" method="post">
+                    <input type="hidden" name="idCategoria" id="idCategoriaEliminar"/>
+                    <div class="modal-header bg-warning">
+                        <h5 class="modal-title">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>¿Está seguro que desea eliminar la categoría
+                            <strong id="nombreCategoriaEliminar"></strong>?
+                        </p>
+                        <p class="text-danger"><small>Esta acción no se puede deshacer.</small></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Eliminar
+                        </button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('modalConfirmarEliminar')
+            .addEventListener('show.bs.modal', function(event) {
+                var boton = event.relatedTarget;
+                document.getElementById('idCategoriaEliminar').value = boton.getAttribute('data-id');
+                document.getElementById('nombreCategoriaEliminar').textContent = boton.getAttribute('data-nombre');
+            });
+    </script>
+</section>
+
+</html>

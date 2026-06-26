@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"/>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"/>
+
+<section class="text-white text-center py-5 mx-2 mt-2 rounded shadow-sm"
+         style="background: linear-gradient(135deg, #1e8449, #81c784);">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold">
+            <i class="fas fa-dumbbell me-3"></i>GimnasioFitness
+        </h1>
+        <p class="lead mt-3">
+            Transforma tu cuerpo, transforma tu vida. Clases de alto rendimiento para todos los niveles.
+        </p>
+        <a th:href="@{/reserva/listado}" class="btn btn-light btn-lg mt-3 me-2 shadow-sm">
+            <i class="fas fa-calendar-plus me-2"></i>Reservar Clase
+        </a>
+        <a th:href="@{/servicio/listado}" class="btn btn-outline-light btn-lg mt-3 shadow-sm">
+            <i class="fas fa-running me-2"></i>Ver Clases
+        </a>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row align-items-center g-4">
+        <div class="col-md-6">
+            <span class="badge text-white mb-2 px-3 py-2 fs-6" style="background-color:#81c784;">
+                <i class="fas fa-star me-1"></i>Clase Destacada del Mes
+            </span>
+            <h2 class="fw-bold">CrossFit Extremo</h2>
+            <p class="text-muted fs-5">
+                Una experiencia de entrenamiento de alta intensidad que combina movimientos
+                funcionales, fuerza y resistencia cardiovascular. Ideal para quienes buscan
+                resultados reales en poco tiempo.
+            </p>
+            <ul class="list-unstyled">
+                <li><i class="fas fa-check-circle text-success me-2"></i>Duración: 60 minutos</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Nivel: Intermedio / Avanzado</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Grupos reducidos (máx. 15 personas)</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i>Instructor certificado</li>
+            </ul>
+            <a th:href="@{/reserva/listado}" class="btn btn-success btn-lg mt-2 shadow-sm" style="background-color: #81c784; border: none;">
+                <i class="fas fa-bolt me-2"></i>Reservar ahora
+            </a>
+        </div>
+        <div class="col-md-6">
+            <div class="ratio ratio-16x9 shadow-lg rounded-4 overflow-hidden">
+                <iframe src="https://www.youtube.com/embed/ml6cT4AZdqI"
+                        title="Rutina CrossFit"
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mx-2 mb-2 rounded" style="background-color: #f3e5f5;">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4">¿Por qué elegirnos?</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm py-4 rounded-4">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x mb-3" style="color:#81c784;"></i>
+                        <h5 class="fw-bold">Instructores Expertos</h5>
+                        <p class="text-muted">Entrenadores certificados con años de experiencia.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm py-4 rounded-4">
+                    <div class="card-body">
+                        <i class="fas fa-clock fa-3x mb-3" style="color:#81c784;"></i>
+                        <h5 class="fw-bold">Horarios Flexibles</h5>
+                        <p class="text-muted">Clases mañana, tarde y noche para adaptarse a tu rutina.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm py-4 rounded-4">
+                    <div class="card-body">
+                        <i class="fas fa-heartbeat fa-3x mb-3" style="color:#81c784;"></i>
+                        <h5 class="fw-bold">Variedad de Clases</h5>
+                        <p class="text-muted">CrossFit, HIIT, Yoga, Pilates y mucho más.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm py-4 rounded-4">
+                    <div class="card-body">
+                        <i class="fas fa-award fa-3x mb-3" style="color:#81c784;"></i>
+                        <h5 class="fw-bold">Resultados Garantizados</h5>
+                        <p class="text-muted">Seguimiento personalizado para alcanzar tus metas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{general/fragmentos :: footer}"/>
+</body>
+</html>
